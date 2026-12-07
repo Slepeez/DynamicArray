@@ -5,3 +5,10 @@ void dynamic_array_init(dynamic_array *arr) {
   arr->size = 0;
   arr->capacity = 4;
 }
+void dynamic_array_push(dynamic_array *arr, int value) {
+  if (arr->size == arr->capacity) {
+    arr->capacity *= 2;
+    arr->data = realloc(arr->data, arr->capacity * sizeof(int));
+  }
+  arr->data[arr->size++] = value;
+}
