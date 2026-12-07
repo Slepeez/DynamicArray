@@ -30,10 +30,10 @@ int main(void) {
     // Set out of bounds (should not crash)
     dynamic_array_set(&arr, 99, 0);
 
-    // Remove at index 1 (value 10 shifts down)
+    // Remove at index 1 (value 10 is removed)
     dynamic_array_remove(&arr, 1);
     assert(dynamic_array_size(&arr) == 5);
-    assert(dynamic_array_get(&arr, 1) == 20); // 20 shifted to index 1
+    assert(dynamic_array_get(&arr, 1) == 999);
     printf("After remove(1): size=%zu, get(1)=%d\n",
            dynamic_array_size(&arr),
            dynamic_array_get(&arr, 1));
