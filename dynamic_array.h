@@ -4,7 +4,7 @@
 #include <stdlib.h>
 typedef struct {
   int *data;
-  size_t length;
+  size_t size;
   size_t capacity;
 } dynamic_array;
 void dynamic_array_init(dynamic_array *arr);
