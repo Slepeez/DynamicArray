@@ -32,3 +32,4 @@ int dynamic_array_get(dynamic_array *arr, size_t index) {
   }
   return arr->data[index];
 }
+size_t dynamic_array_size(dynamic_array *arr) { return arr->size; }
