@@ -20,3 +20,9 @@ void dynamic_array_remove(dynamic_array *arr, size_t value) {
           (arr->size - value - 1) * sizeof(int));
   arr->size--;
 }
+void dynamic_array_set(dynamic_array *arr, size_t index, int value) {
+  if (index >= arr->size) {
+    return; // Index out of bounds
+  }
+  arr->data[index] = value;
+}
