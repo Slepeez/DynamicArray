@@ -9,7 +9,7 @@ typedef struct {
 } dynamic_array;
 void dynamic_array_init(dynamic_array *arr);
 void dynamic_array_push(dynamic_array *arr, int value);
-void dynamic_array_remove(dynamic_array *arr, int value);
+void dynamic_array_remove(dynamic_array *arr, size_t index);
 int dynamic_array_get(dynamic_array *arr, size_t index);
 void dynamic_array_set(dynamic_array *arr, size_t index, size_t value);
 size_t dynamic_array_size(dynamic_array *arr);
