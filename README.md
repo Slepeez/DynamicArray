@@ -1,8 +1,14 @@
 # DynamicArray
 
-A very basic int DynamicArray, just for study, not professional
+A simple dynamic array implementation for integers, created for study purposes.
 
+## Build and Run
 
-## LICENSE
+```sh
+gcc main.c dynamic_array.c -o dynamic_array
+./dynamic_array
+```
 
-Distrubuted by [MIT License](LICENSE)
+## License
+
+Distributed under the [MIT License](LICENSE).
