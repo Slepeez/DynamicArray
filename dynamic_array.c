@@ -12,3 +12,11 @@ void dynamic_array_push(dynamic_array *arr, int value) {
   }
   arr->data[arr->size++] = value;
 }
+void dynamic_array_remove(dynamic_array *arr, size_t value) {
+  if (value >= arr->size) {
+    return; // Index out of bounds
+  }
+  memmove(&arr->data[value], &arr->data[value + 1],
+          (arr->size - value - 1) * sizeof(int));
+  arr->size--;
+}
