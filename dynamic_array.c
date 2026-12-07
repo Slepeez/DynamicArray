@@ -33,3 +33,9 @@ int dynamic_array_get(dynamic_array *arr, size_t index) {
   return arr->data[index];
 }
 size_t dynamic_array_size(dynamic_array *arr) { return arr->size; }
+void free_array(dynamic_array *arr) {
+  free(arr->data);
+  arr->data = NULL;
+  arr->size = 0;
+  arr->capacity = 0;
+}
