@@ -5,10 +5,21 @@ void dynamic_array_init(dynamic_array *arr) {
   arr->size = 0;
   arr->capacity = 4;
 }
+static inline bool dynamic_array_resize(dynamic_array *arr) {
+  int new_capacity = arr->capacity * 2;
+  int *temp = realloc(arr->data, new_capacity * sizeof(int));
+  if (temp == NULL) {
+    return false;
+  }
+  arr->data = temp;
+  arr->capacity = new_capacity;
+  return true;
+}
 void dynamic_array_push(dynamic_array *arr, int value) {
-  if (arr->size == arr->capacity) {
-    arr->capacity *= 2;
-    arr->data = realloc(arr->data, arr->capacity * sizeof(int));
+  if (arr->size >= arr->capacity) {
+    if (!dynamic_array_resize(arr)) {
+      return; // Failed to resize
+    }
   }
   arr->data[arr->size++] = value;
 }
