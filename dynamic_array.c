@@ -26,3 +26,9 @@ void dynamic_array_set(dynamic_array *arr, size_t index, int value) {
   }
   arr->data[index] = value;
 }
+int dynamic_array_get(dynamic_array *arr, size_t index) {
+  if (index >= arr->size) {
+    return -1; // Index out of bounds
+  }
+  return arr->data[index];
+}
