@@ -11,7 +11,6 @@ typedef struct {
   size_t capacity;
 } dynamic_array;
 void dynamic_array_init(dynamic_array *arr);
-static bool dynamic_array_resize(dynamic_array *arr);
 void dynamic_array_push(dynamic_array *arr, int value);
 void dynamic_array_remove(dynamic_array *arr, size_t index);
 int dynamic_array_get(dynamic_array *arr, size_t index);
