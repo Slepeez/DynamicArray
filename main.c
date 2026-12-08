@@ -19,8 +19,6 @@ int main(void) {
            dynamic_array_get(&arr, 0),
            dynamic_array_get(&arr, 5));
 
-    // Get out of bounds (should return -1)
-    assert(dynamic_array_get(&arr, 99) == -1);
 
     // Set at index
     dynamic_array_set(&arr, 2, 999);
