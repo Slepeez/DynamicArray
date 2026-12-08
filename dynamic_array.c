@@ -1,5 +1,4 @@
 #include "dynamic_array.h"
-#include <stdint.h>
 
 void dynamic_array_init(dynamic_array *arr) {
   arr->data = malloc(4 * sizeof(int));
