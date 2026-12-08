@@ -1,12 +1,16 @@
 #include "dynamic_array.h"
+#include <stdint.h>
 
 void dynamic_array_init(dynamic_array *arr) {
   arr->data = malloc(4 * sizeof(int));
   arr->size = 0;
   arr->capacity = 4;
 }
-static inline bool dynamic_array_resize(dynamic_array *arr) {
-  int new_capacity = arr->capacity * 2;
+static bool dynamic_array_resize(dynamic_array *arr) {
+  if (arr->capacity == SIZE_MAX / (2 * sizeof(int))) {
+    return false; // Prevent overflow
+  }
+  size_t new_capacity = arr->capacity * 2;
   int *temp = realloc(arr->data, new_capacity * sizeof(int));
   if (temp == NULL) {
     return false;
